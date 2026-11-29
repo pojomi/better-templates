@@ -1,11 +1,10 @@
 {
-	"id": "sample-plugin",
-	"name": "Sample Plugin",
-	"version": "1.0.0",
+	"id": "better-templates",
+	"name": "Better Templates",
+	"version": "1.0.1",
 	"minAppVersion": "1.0.0",
-	"description": "Demonstrates some of the capabilities of the Obsidian API.",
-	"author": "Obsidian",
-	"authorUrl": "https://obsidian.md",
-	"fundingUrl": "https://obsidian.md/pricing",
+	"description": "Adds extra functionality to Obsidian templates, such as custom variables and automatic caret selection in new notes",
+	"author": "Jonathan Potter",
+	"authorUrl": "https://github.com/pojomi",
 	"isDesktopOnly": false
 }
