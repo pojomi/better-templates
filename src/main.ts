@@ -1,6 +1,9 @@
 import {
-	Notice,
+	Editor,
 	Plugin,
+	MarkdownView,
+	MarkdownPreviewView,
+	MarkdownEditView,
 } from 'obsidian';
 import {
 	DEFAULT_SETTINGS,
@@ -11,22 +14,30 @@ import {
 export default class BetterTemplates extends Plugin {
 	settings!: MyPluginSettings;
 
+	focusTemplate(view: "source" | "preview"): any {
+		switch (view) {
+			case "preview": 
+				const container: HTMLElement = this.app.workspace.containerEl;
+				const propertyKeyInput: HTMLElement | null = container.querySelector<HTMLElement>("div.metadata-property-value div.multi-select-container div.multi-select-input");
+				propertyKeyInput?.focus();
+				break;
+			case "source":
+				break;
+			default: return;
+		}
+	}
+
 	async onload() {
 		await this.loadSettings();
 
 		this.addRibbonIcon('layout-template', 'Better Templates', (_evt: MouseEvent) => {
-			new Notice('This is a notice!');
+			this.focusTemplate("preview");
 		});
 
 		this.addCommand({
 			id: 'apply-better-template',
 			name: 'Apply Better Template to active note',
-			editorCallback: (_, MarkdownPreviewView) => {
-				const container = MarkdownPreviewView.app.workspace.containerEl;
-				const propertyKeyInput = container.querySelector<HTMLInputElement>("div.metadata-property-value div.multi-select-container div.multi-select-input");
-				console.log(propertyKeyInput);
-				propertyKeyInput?.focus();
-			}
+			callback: () => this.focusTemplate("preview")
 		}),
 
 			// This adds a settings tab so the user can configure various aspects of the plugin
