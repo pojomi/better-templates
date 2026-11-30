@@ -33,10 +33,7 @@ export default class BetterTemplates extends Plugin {
 			id: 'apply-better-template',
 			name: 'Apply Better Template to active note',
 			callback: () => this.focusTemplate("preview")
-		}),
-
-			// This adds a settings tab so the user can configure various aspects of the plugin
-			this.addSettingTab(new SampleSettingTab(this.app, this));
+		})
 	}
 
 	onunload() { }
