@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-sample-plugin",
-	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"name": "better-templates",
+	"version": "1.0.2",
+	"description": "Adds extra functionality to Obsidian templates, such as custom variables and automatic caret selection in new notes",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {

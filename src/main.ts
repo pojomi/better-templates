@@ -1,14 +1,9 @@
 import {
-	Editor,
 	Plugin,
-	MarkdownView,
-	MarkdownPreviewView,
-	MarkdownEditView,
 } from 'obsidian';
 import {
 	DEFAULT_SETTINGS,
 	MyPluginSettings,
-	SampleSettingTab,
 } from './settings';
 
 export default class BetterTemplates extends Plugin {

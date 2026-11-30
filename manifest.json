@@ -1,7 +1,7 @@
 {
 	"id": "better-templates",
 	"name": "Better Templates",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"minAppVersion": "1.0.0",
 	"description": "Adds extra functionality to Obsidian templates, such as custom variables and automatic caret selection in new notes",
 	"author": "Jonathan Potter",
