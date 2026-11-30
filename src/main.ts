@@ -4,7 +4,7 @@ import {
 
 export default class BetterTemplates extends Plugin {
 
-	focusTemplate(view: "source" | "preview"): any {
+	focusTemplate(view: "source" | "preview") {
 		let container: undefined | HTMLElement;
 		let propertyKeyInput: undefined | HTMLElement | null;
 		switch (view) {
