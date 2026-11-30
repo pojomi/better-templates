@@ -10,10 +10,12 @@ export default class BetterTemplates extends Plugin {
 	settings!: MyPluginSettings;
 
 	focusTemplate(view: "source" | "preview"): any {
+		let container: undefined | HTMLElement;
+		let propertyKeyInput: undefined | HTMLElement | null;
 		switch (view) {
 			case "preview": 
-				const container: HTMLElement = this.app.workspace.containerEl;
-				const propertyKeyInput: HTMLElement | null = container.querySelector<HTMLElement>("div.metadata-property-value div.multi-select-container div.multi-select-input");
+				container = this.app.workspace.containerEl;
+				propertyKeyInput = container.querySelector<HTMLElement>("div.metadata-property-value div.multi-select-container div.multi-select-input");
 				propertyKeyInput?.focus();
 				break;
 			case "source":
