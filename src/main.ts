@@ -1,6 +1,4 @@
 import {
-	Editor,
-	MarkdownPreviewView,
 	Notice,
 	Plugin,
 } from 'obsidian';
@@ -23,15 +21,11 @@ export default class BetterTemplates extends Plugin {
 		this.addCommand({
 			id: 'apply-better-template',
 			name: 'Apply Better Template to active note',
-			editorCallback: (Editor, MarkdownPreviewView) => {
+			editorCallback: (_, MarkdownPreviewView) => {
 				const container = MarkdownPreviewView.app.workspace.containerEl;
-				const propertyKeyInput = container.querySelector<HTMLInputElement>("div.metadata-property-key input.metadata-property-key-input");
-				if (propertyKeyInput) {
-					propertyKeyInput.textContent = "tags";
-				}
-				propertyKeyInput?.select();
-				// const pos = { ch: 2, line: 2 };
-				// editor.setCursor(pos);				
+				const propertyKeyInput = container.querySelector<HTMLInputElement>("div.metadata-property-value div.multi-select-container div.multi-select-input");
+				console.log(propertyKeyInput);
+				propertyKeyInput?.focus();
 			}
 		}),
 
