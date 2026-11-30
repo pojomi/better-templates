@@ -1,13 +1,8 @@
 import {
 	Plugin,
 } from 'obsidian';
-import {
-	DEFAULT_SETTINGS,
-	MyPluginSettings,
-} from './settings';
 
 export default class BetterTemplates extends Plugin {
-	settings!: MyPluginSettings;
 
 	focusTemplate(view: "source" | "preview"): any {
 		let container: undefined | HTMLElement;
@@ -25,7 +20,6 @@ export default class BetterTemplates extends Plugin {
 	}
 
 	async onload() {
-		await this.loadSettings();
 
 		this.addRibbonIcon('layout-template', 'Better Templates', (_evt: MouseEvent) => {
 			this.focusTemplate("preview");
@@ -39,16 +33,4 @@ export default class BetterTemplates extends Plugin {
 	}
 
 	onunload() { }
-
-	async loadSettings() {
-		this.settings = Object.assign(
-			{},
-			DEFAULT_SETTINGS,
-			(await this.loadData()) as Partial<MyPluginSettings>,
-		);
-	}
-
-	async saveSettings() {
-		await this.saveData(this.settings);
-	}
 }
